@@ -3,6 +3,9 @@
 
 A plain HTML/CSS/JS app (no build step, no framework) built on the free [CoinGecko API](https://www.coingecko.com/en/api).
 
+## vercel
+https://crypto-tracker-ten-ruby.vercel.app/
+
 **Features:**
 - Headline cards for Bitcoin & Ethereum — price, 24h % change, market cap, 24h high/low
 - A market ledger table of the top 50 coins by market cap, filterable by name or symbol
