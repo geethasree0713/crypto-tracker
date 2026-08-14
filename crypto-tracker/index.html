@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Live Crypto Tracker</title>
+<meta name="description" content="A live cryptocurrency price ledger powered by the CoinGecko API, with INR/USD switching and a favourites watchlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="tape" aria-hidden="true">
+    <div class="tape-track" id="tapeTrack"></div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-left">
+        <span class="eyebrow">Vol. 1 · Live Edition</span>
+        <h1>The Ledger</h1>
+        <p class="subhead">A quiet page for watching loud markets</p>
+      </div>
+      <div class="masthead-right">
+        <div class="currency-switch" role="group" aria-label="Currency">
+          <button type="button" class="cur-btn is-active" data-currency="usd">USD <span>$</span></button>
+          <button type="button" class="cur-btn" data-currency="inr">INR <span>₹</span></button>
+        </div>
+        <div class="status-line">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Connecting…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet">
+
+    <section class="panel" aria-labelledby="headlineHeading">
+      <h2 id="headlineHeading" class="panel-title">Headline Coins</h2>
+      <div class="headline-grid" id="headlineGrid">
+        <!-- BTC / ETH cards injected here -->
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="favHeading">
+      <div class="panel-head-row">
+        <h2 id="favHeading" class="panel-title">Your Watchlist</h2>
+        <span class="panel-note" id="favCount">0 pinned</span>
+      </div>
+      <div class="fav-grid" id="favGrid">
+        <p class="empty-note" id="favEmpty">Nothing pinned yet. Star a coin below to keep it here.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="marketHeading">
+      <div class="panel-head-row">
+        <h2 id="marketHeading" class="panel-title">Market Ledger</h2>
+        <input type="search" id="searchInput" class="search-box" placeholder="Filter by name or symbol…" aria-label="Filter coins">
+      </div>
+      <div class="table-wrap">
+        <table class="ledger-table" id="ledgerTable">
+          <thead>
+            <tr>
+              <th scope="col" class="col-star" aria-label="Favourite"></th>
+              <th scope="col" class="col-rank">#</th>
+              <th scope="col" class="col-name">Name</th>
+              <th scope="col" class="col-price">Price</th>
+              <th scope="col" class="col-change">24h</th>
+              <th scope="col" class="col-cap">Market Cap</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody">
+            <tr><td colspan="6" class="loading-row">Fetching market data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="colophon">
+    <p>Prices via <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> (free tier). Auto-refreshes every 60s. Not financial advice — just a ledger.</p>
+  </footer>
+
+  <template id="headlineCardTemplate">
+    <article class="headline-card">
+      <div class="headline-card-top">
+        <img class="coin-icon" alt="" width="28" height="28">
+        <div>
+          <h3 class="coin-name"></h3>
+          <span class="coin-symbol"></span>
+        </div>
+        <button class="star-btn" type="button" aria-pressed="false" title="Add to watchlist">☆</button>
+      </div>
+      <p class="coin-price"></p>
+      <p class="coin-change"></p>
+      <dl class="coin-meta">
+        <div><dt>Market Cap</dt><dd class="coin-cap"></dd></div>
+        <div><dt>24h High/Low</dt><dd class="coin-hilo"></dd></div>
+      </dl>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
